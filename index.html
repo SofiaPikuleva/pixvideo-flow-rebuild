@@ -1,0 +1,821 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<meta name="color-scheme" content="light">
+<title>Growth Audit — PixVideo AI</title>
+<meta name="description" content="People install PixVideo AI to animate a photo, make a dance trend video or turn words into video. Every install answers one question, gender, and meets the same Create with PRO paywall. Here is a first launch that asks what they came to make and opens Pro on it, in PixVideo's own design.">
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Shell: white, with the pink of PixVideo's icon and Get Pro button. Phone: the app's black screens, white buttons, orange PRO pill. */
+:root{
+  color-scheme:only light;
+  --ink:#0B0B0C; --ink-soft:#26262A; --muted:rgba(11,11,12,.6); --faint:rgba(11,11,12,.22); --line:rgba(11,11,12,.09);
+  --soft:#FAFAFA; --cream:#F4F2F5; --cream2:#E9E5EB; --white:#FFFFFF;
+  --gold:#E0457B; --gold-lift:#C2306A; --gold-soft:#FCE6EE; --gold-hi:#E0457B;
+  --grad:linear-gradient(90deg,#F4794D 0%,#E64E75 40%,#9735CA 75%,#7034E1 100%);
+  --mark:linear-gradient(transparent 60%,rgba(224,69,123,.25) 60%);
+  --f:'Inter',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
+  --fp:-apple-system,'SF Pro Display','SF Pro Text','Helvetica Neue',Inter,Arial,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{font-family:var(--f);color:var(--ink-soft);background:var(--white);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+img,video{display:block}
+em.g{font-style:normal;background:var(--mark);padding:0 2px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+@media(max-width:700px){.wrap{padding:0 16px}}
+
+/* ---- top bar ---- */
+.nav{position:sticky;top:0;z-index:50;padding:12px 12px 0}
+.nav-in{max-width:1200px;margin:0 auto;padding:0 10px 0 16px;height:60px;display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:999px;box-shadow:0 1px 0 var(--line),0 4px 18px rgba(11,11,12,.05)}
+@media(max-width:700px){.nav-in{padding:0 8px 0 10px;gap:8px}}
+.logo{display:flex;align-items:center;gap:9px;flex:none;color:var(--ink);font:700 19px/1 var(--fp);letter-spacing:-.02em}
+.logo img{width:30px;height:30px;border-radius:8px}
+.nav-in .sep{width:1px;height:20px;background:var(--faint)}
+.nav-in .lbl{font-size:14px;color:var(--muted);white-space:nowrap}
+@media(max-width:700px){.nav-in .sep,.nav-in .lbl{display:none}}
+.tabs{margin-left:auto;display:flex;gap:2px;background:var(--cream);border-radius:999px;padding:3px}
+.tabs button{height:38px;padding:0 16px;border-radius:999px;font-size:15px;font-weight:500;color:var(--muted)}
+@media(max-width:400px){.tabs button{padding:0 10px;font-size:14px}.logo{font-size:16px}}
+.tabs button.on{background:var(--white);color:var(--ink);box-shadow:0 1px 3px rgba(11,11,12,.1)}
+.demo{height:44px;padding:0 20px;border-radius:999px;background:var(--ink);color:#fff;font-size:15px;font-weight:500;display:flex;align-items:center;text-decoration:none;white-space:nowrap}
+.demo:hover{background:#000}
+@media(max-width:560px){.nav .demo{display:none}}
+
+.view{display:none}.view.on{display:block}
+
+/* ======================= OVERVIEW: MsgKeep's grey, its store screens drifting behind ======================= */
+.hero-frame{margin:-72px 12px 0;border-radius:20px;overflow:hidden;position:relative;color:var(--ink);min-height:720px;display:flex;align-items:flex-end;background:#F2F2F7}
+.hero-frame::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(242,242,247,.98) 0%,rgba(242,242,247,.9) 46%,rgba(242,242,247,.15) 100%);pointer-events:none}
+.drift{position:absolute;inset:0;display:flex;gap:14px;justify-content:flex-end;padding-right:2%;overflow:hidden;pointer-events:none;opacity:.42}
+.drift .dc{width:170px;display:flex;flex-direction:column;gap:14px;animation:up 46s linear infinite}
+.drift .dc:nth-child(2){animation-duration:58s;animation-direction:reverse}
+.drift .dc:nth-child(3){animation-duration:52s}
+.drift img{width:100%;border-radius:14px;object-fit:cover}
+@keyframes up{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+@media(prefers-reduced-motion:reduce){.drift .dc{animation:none}}
+@media(max-width:900px){.drift{opacity:.35}.drift .dc{width:120px}}
+.hero-in{position:relative;z-index:2;width:100%;display:grid;grid-template-columns:1.25fr .75fr;gap:30px;align-items:end;padding-top:150px;padding-bottom:56px}
+@media(max-width:900px){.hero-frame{min-height:0}.hero-in{grid-template-columns:1fr;padding-top:120px;padding-bottom:36px}}
+.eyebrow{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.hero h1{font-size:clamp(36px,4.4vw,58px);line-height:1.04;font-weight:600;letter-spacing:-.03em;margin-top:16px;max-width:820px;color:var(--ink)}
+.hero h1 em{font-style:normal;color:var(--gold-lift)}
+.hero .lead{font-size:clamp(17px,1.7vw,19px);line-height:1.55;margin-top:20px;max-width:650px;color:var(--ink-soft)}
+.cta-row{display:flex;gap:10px;align-items:center;margin-top:28px;flex-wrap:wrap}
+.btn-w{height:50px;padding:0 24px;border-radius:999px;background:var(--ink);color:#fff;font-size:17px;font-weight:500;display:inline-flex;align-items:center;gap:10px}
+.btn-w:hover{background:#000}
+.btn-o{height:50px;padding:0 22px;border-radius:999px;background:#fff;color:var(--ink);font-size:17px;font-weight:500;display:inline-flex;align-items:center;gap:8px;box-shadow:0 1px 3px rgba(11,11,12,.1)}
+.btn-o:hover{background:var(--cream2)}
+@media(max-width:500px){.btn-w,.btn-o{font-size:15px;padding:0 18px;height:46px}}
+.byline{margin-top:16px;font-size:14px;color:var(--muted)}
+.fan{position:relative;height:400px}
+.fan img{position:absolute;width:176px;aspect-ratio:588/1280;object-fit:cover;object-position:top;border-radius:20px;border:4px solid #1C1C1E;box-shadow:0 24px 60px rgba(11,11,12,.28)}
+.fan .j{width:84px;height:84px;border-radius:20px;border:0;aspect-ratio:auto;left:40%;bottom:0;z-index:4}
+@media(max-width:900px){.fan{height:280px}.fan img{width:122px;border-width:3px;border-radius:14px}.fan .j{width:62px;height:62px;border-radius:15px}}
+
+.stats{margin:12px 12px 0;border-radius:20px;background:var(--cream)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:30px 18px;text-align:center;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0}
+.stat b{display:block;font-size:38px;font-weight:600;letter-spacing:-.03em;line-height:1.1;color:var(--ink)}
+.stat b i{font-style:normal;color:#F47A45}
+.stat span{display:block;font-size:14px;color:var(--muted);margin-top:6px;line-height:1.35}
+@media(max-width:800px){.stats .wrap{grid-template-columns:repeat(2,1fr)}.stat:nth-child(3){border-left:0}.stat{border-top:1px solid var(--line)}.stat:nth-child(-n+2){border-top:0}}
+
+.sec{padding:96px 0}
+@media(max-width:700px){.sec{padding:64px 0}}
+.sec-h{font-size:clamp(30px,3.9vw,48px);line-height:1.08;font-weight:600;letter-spacing:-.03em;max-width:900px;color:var(--ink)}
+.sec-h b{font-weight:600;color:var(--muted)}
+.sec-p{font-size:18px;line-height:1.6;color:var(--muted);margin-top:18px;max-width:780px}
+.kick{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500;margin-bottom:14px}
+
+.about{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:start}
+@media(max-width:860px){.about{grid-template-columns:1fr}}
+.flowp{margin-top:26px;display:flex;flex-direction:column;gap:10px}
+.flowp div{display:flex;gap:12px;align-items:flex-start;font-size:16px;color:var(--ink-soft);line-height:1.45}
+.flowp i{font-style:normal;flex:none;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:12px;margin-top:1px}
+.flowp b{font-weight:600;color:var(--ink)}
+.flowp .k2{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500;margin-top:8px}
+.note{background:var(--cream);border-radius:16px;padding:22px 24px}
+.note h4{font-size:17px;font-weight:600;color:var(--ink);margin-bottom:6px;display:flex;gap:10px;align-items:center}
+.note h4 i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:12px}
+.note p{font-size:15px;color:var(--muted);line-height:1.55}
+.note+.note{margin-top:10px}
+
+/* where installs come from: three searches */
+.lib{background:var(--cream);border-radius:20px;padding:28px;margin-top:20px;display:grid;grid-template-columns:300px 1fr;gap:32px;align-items:start}
+.libs{margin-top:44px}
+@media(max-width:900px){.lib{grid-template-columns:1fr;padding:16px}}
+.srch{background:#fff;border-radius:18px;padding:16px;box-shadow:0 1px 3px rgba(11,11,12,.06)}
+.srch .q{display:flex;align-items:center;gap:8px;height:40px;border-radius:12px;background:var(--cream);padding:0 12px;font:500 14.5px/1 var(--fp);color:var(--ink)}
+.srch .q svg{width:16px;height:16px;color:var(--muted);flex:none}
+.srch .r{display:flex;gap:12px;align-items:center;margin-top:14px}
+.srch .r img{width:56px;height:56px;border-radius:13px}
+.srch .r b{display:block;font:600 14.5px/1.25 var(--fp);color:var(--ink)}
+.srch .r small{display:block;font-size:12.5px;color:var(--muted)}
+.srch .r span.get{margin-left:auto;height:30px;padding:0 16px;border-radius:999px;background:var(--cream);color:#1A73E8;font:700 14px/30px var(--fp)}
+.srch .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
+.srch .shots img{width:100%;border-radius:8px}
+.art-tag{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--muted)}
+.adb .hook{font-size:24px;font-weight:600;letter-spacing:-.01em;line-height:1.3;color:var(--ink)}
+.adb .meta{font-size:13.5px;color:var(--muted);margin-top:10px}
+.adb dl{margin-top:8px;font-size:15px;line-height:1.5}
+.adb dt{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:14px;font-weight:600}
+.adb dd{color:var(--ink-soft)}
+.adb .go{margin-top:20px}
+.adb .go button{height:48px;padding:0 24px;border-radius:999px;background:var(--ink);color:#fff;font-size:15px;font-weight:500}
+.lib-foot{margin-top:16px;font-size:14px;color:var(--muted);line-height:1.55;max-width:880px}
+.noads{margin-top:28px;background:#fff;border:1.5px dashed var(--faint);border-radius:16px;padding:18px 22px;font-size:15px;color:var(--ink-soft);max-width:880px}
+.noads b{color:var(--ink)}
+
+/* the five ideas */
+.list{margin-top:40px;display:flex;flex-direction:column;max-width:980px;border-top:1px solid var(--line)}
+.it{display:grid;grid-template-columns:64px 1fr;gap:18px;padding:26px 6px;cursor:pointer;border-bottom:1px solid var(--line);transition:background .2s}
+.it:hover{background:var(--soft)}
+@media(max-width:600px){.it{grid-template-columns:40px 1fr;gap:10px}}
+.it .em{font-size:22px;font-weight:600;color:var(--muted);letter-spacing:-.02em;padding-top:2px}
+.it h3{font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:1.3;color:var(--ink)}
+.it p{font-size:15.5px;color:var(--muted);margin-top:6px;line-height:1.55;max-width:780px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:12px;flex-wrap:wrap}
+.out{display:inline-flex;align-items:baseline;gap:8px;background:var(--gold-soft);color:#A8235A;padding:5px 12px;border-radius:999px;font-weight:600;font-size:14.5px}
+.out small{font-weight:400;font-size:12.5px}
+.see{font-size:14.5px;color:var(--ink);font-weight:500;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--faint)}
+
+/* the outcome */
+.outc{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:40px}
+@media(max-width:860px){.outc{grid-template-columns:1fr}}
+.osh{position:relative;overflow:hidden;color:#fff;border-radius:20px;padding:36px 32px;display:flex;flex-direction:column;justify-content:flex-end;min-height:440px;background:#0B0B0C}
+.osh>img{position:absolute;left:50%;top:30px;width:56%;max-width:300px;transform:translateX(-50%);border-radius:14px;opacity:.95}
+.osh::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(11,11,12,.98) 42%,rgba(11,11,12,.1) 84%)}
+.osh>*:not(img){position:relative;z-index:2}
+.osh .k{font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.osh h3{font-size:30px;font-weight:600;letter-spacing:-.03em;margin-top:8px;line-height:1.15;max-width:460px}
+.osh .nums{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.osh .nums div{background:rgba(255,255,255,.1);border-radius:16px;padding:14px 20px;min-width:130px}
+.osh .nums b{display:block;font-size:40px;font-weight:600;letter-spacing:-.03em;line-height:1;color:#FF9CBD}
+.osh .nums span{font-size:13.5px;color:rgba(255,255,255,.8)}
+.osh .cap{font-size:14.5px;color:rgba(255,255,255,.78);margin-top:18px;line-height:1.5;max-width:470px}
+.dos{display:flex;flex-direction:column;gap:12px}
+.do{background:var(--cream);border-radius:20px;padding:24px 26px;flex:1}
+.do .k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500;margin-bottom:6px}
+.do h4{font-size:20px;font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+.do p{font-size:15px;color:var(--muted);margin-top:6px;line-height:1.55}
+.endcta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:40px}
+.btn-k{height:52px;padding:0 26px;border-radius:999px;background:var(--ink);color:#fff;font-size:17px;font-weight:500;display:inline-flex;align-items:center}
+.btn-k:hover{background:#000}
+.btn-l{height:52px;padding:0 24px;border-radius:999px;background:var(--cream);color:var(--ink);font-size:17px;font-weight:500;display:inline-flex;align-items:center;text-decoration:none}
+.foot{font-size:13px;color:var(--muted);line-height:1.6;padding:30px 0 60px;border-top:1px solid var(--line);margin-top:36px}
+
+/* ======================= PROTOTYPE VIEW ======================= */
+.pwv{padding-top:48px;padding-bottom:70px}
+.pwv h1{font-size:clamp(34px,4.6vw,56px);font-weight:600;line-height:1.04;letter-spacing:-.03em;color:var(--ink)}
+.pwv h1 b{font-weight:600;color:var(--muted)}
+.pwv .sub{font-size:18px;color:var(--muted);margin-top:14px;max-width:820px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px;align-items:center}
+.seg{display:inline-flex;background:var(--cream);border-radius:999px;padding:3px}
+.seg button{height:36px;padding:0 14px;border-radius:999px;font-size:14px;font-weight:500;color:var(--muted)}
+.seg button.on{background:var(--white);color:var(--ink);box-shadow:0 1px 3px rgba(11,11,12,.12)}
+.wt{height:42px;padding:0 18px;border-radius:999px;background:var(--ink);color:#fff;font-size:14.5px;font-weight:500;display:inline-flex;align-items:center;gap:8px}
+.wt.on{background:var(--gold);color:#fff}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.steps button{height:44px;padding:0 18px;border-radius:999px;background:var(--cream);font-size:15px;font-weight:500;color:var(--ink-soft);transition:all .15s}
+.steps button:hover{background:var(--cream2)}
+.steps button.on{background:var(--ink);color:#fff}
+.steps button.td{background:#fff;box-shadow:inset 0 0 0 1.5px var(--faint);color:var(--muted)}
+.steps button.td.on{background:var(--muted);color:#fff;box-shadow:none}
+.stcap{margin-top:14px;font-size:15.5px;color:var(--muted);min-height:24px;max-width:900px}
+.stcap b{font-weight:600;color:var(--ink)}
+.dcap{margin-top:14px;height:0;overflow:hidden;transition:height .25s}
+.dcap.on{height:58px}
+.dcap-in{display:flex;align-items:center;gap:14px;background:var(--ink);color:#fff;border-radius:16px;padding:0 18px;height:58px;font-size:15px}
+.dcap-in .pr{flex:none;width:120px;height:4px;background:rgba(255,255,255,.2);border-radius:2px;overflow:hidden}
+.dcap-in .pr i{display:block;height:100%;width:0;background:#FF9CBD}
+.dcap-in span{flex:1}
+@media(max-width:600px){.dcap.on{position:fixed;left:8px;right:8px;bottom:8px;z-index:60;margin:0}}
+.trio{display:flex;gap:28px;justify-content:center;margin-top:26px;--sc:.8}
+@media(max-width:899px){.trio{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 16px 14px;margin-left:-16px;margin-right:-16px;gap:16px}}
+.tcol{flex:none;display:flex;flex-direction:column;align-items:center;scroll-snap-align:center}
+.apill{display:flex;align-items:center;gap:8px;height:34px;padding:0 14px 0 6px;border-radius:999px;background:var(--cream);font-size:13.5px;font-weight:500;color:var(--ink-soft);margin-bottom:14px;max-width:calc(390px * var(--sc) + 20px);white-space:nowrap;overflow:hidden}
+.apill .mt{height:24px;padding:0 9px;border-radius:99px;background:var(--gold);color:#fff;font-size:11.5px;display:inline-flex;align-items:center;flex:none}
+.apill .tx{overflow:hidden;text-overflow:ellipsis}
+.pbox{width:calc(390px * var(--sc));height:calc(844px * var(--sc));position:relative}
+.phone{position:absolute;left:0;top:0;width:390px;height:844px;transform:scale(var(--sc));transform-origin:0 0;border-radius:58px;background:#0c0c0c;padding:12px;box-shadow:0 30px 60px rgba(11,11,12,.22),0 0 0 2px #2c2c2c inset}
+.tcol.ring .phone{box-shadow:0 30px 60px rgba(11,11,12,.22),0 0 0 6px var(--ring)}
+.tlab{margin-top:16px;text-align:center;max-width:calc(390px * var(--sc) + 10px)}
+.tlab b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);font-weight:600}
+.tlab span{display:block;font-size:14px;color:var(--muted);margin-top:4px;line-height:1.45}
+.finger{position:absolute;z-index:30;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(255,255,255,.6);box-shadow:0 0 0 2px rgba(11,11,12,.35),0 6px 18px rgba(0,0,0,.35);pointer-events:none;opacity:0;transition:left .38s var(--ease),top .38s var(--ease),transform .12s,opacity .2s}
+.finger.on{opacity:1}.finger.press{transform:scale(.72)}
+
+/* ---- overview hero in PixVideo's own world: black, their store screens drifting ---- */
+.hero-frame{background:#000;color:#fff}
+.hero-frame::after{background:linear-gradient(90deg,rgba(0,0,0,.97) 0%,rgba(0,0,0,.86) 46%,rgba(0,0,0,.1) 100%)}
+.hero-frame .eyebrow{color:rgba(255,255,255,.62)}
+.hero-frame h1{color:#fff}
+.hero-frame h1 em{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-frame .lead{color:rgba(255,255,255,.8)}
+.hero-frame .btn-w{background:#fff;color:#000}
+.hero-frame .btn-w:hover{background:#EDEDED}
+.hero-frame .btn-o{background:rgba(255,255,255,.12);color:#fff;box-shadow:none}
+.hero-frame .btn-o:hover{background:rgba(255,255,255,.2)}
+.hero-frame .byline{color:rgba(255,255,255,.55)}
+.drift{opacity:.5}
+.fan img{border-color:#222}
+.lib .shot{width:100%;max-width:250px;border-radius:18px;display:block;box-shadow:0 10px 30px rgba(11,11,12,.15)}
+.wt.on{background:var(--gold)}
+
+/* ---- inside the phone: PixVideo AI, as the app ships (dark) ---- */
+.scr{position:absolute;inset:12px;border-radius:46px;overflow:hidden;color-scheme:only light;
+  --s-bg:#000000; --s-card:#141416; --s-rowb:rgba(255,255,255,.16); --s-ink:#FFFFFF; --s-ink2:rgba(255,255,255,.62); --s-ink3:rgba(255,255,255,.42); --s-line:rgba(255,255,255,.12);
+  --s-btn:#F2F2F2; --s-btnt:#000000; --s-sel:#FFFFFF; --s-selt:#000000; --s-plan:#17181D; --s-or:#F47A45; --s-tile:#1C1C1F; --s-sheet:rgba(58,58,60,.9); --s-fade:0,0,0;
+  background:var(--s-bg);color:var(--s-ink);font-family:var(--fp);display:flex;flex-direction:column}
+.phone.lt .scr{--s-bg:#F4F4F6; --s-card:#FFFFFF; --s-rowb:rgba(0,0,0,.13); --s-ink:#0B0B0C; --s-ink2:rgba(0,0,0,.58); --s-ink3:rgba(0,0,0,.38); --s-line:rgba(0,0,0,.1);
+  --s-btn:#0B0B0C; --s-btnt:#FFFFFF; --s-sel:#0B0B0C; --s-selt:#FFFFFF; --s-plan:#FFFFFF; --s-tile:#FFFFFF; --s-sheet:rgba(242,242,247,.95); --s-fade:244,244,246}
+.sb{height:50px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 30px 0 36px;font-size:15px;font-weight:600;font-family:-apple-system,sans-serif;position:relative;z-index:6;color:var(--s-ink)}
+.sb.ov{position:absolute;left:0;right:0;top:0;color:#fff}
+.sb .isl{position:absolute;left:50%;top:11px;width:120px;height:34px;margin-left:-60px;background:#000;border-radius:20px}
+.sb .ic{display:flex;gap:5px;align-items:center}
+.scr-body{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;position:relative;padding:0 18px 12px}
+.scr-body::-webkit-scrollbar{display:none}
+.scr-body.colm{display:flex;flex-direction:column}
+.scr-body.end{justify-content:flex-end}
+.scr-foot{flex:none;padding:8px 18px 26px;position:relative;z-index:4;background:var(--s-bg)}
+.s-btn{display:flex;align-items:center;justify-content:center;width:100%;height:50px;border-radius:13px;background:var(--s-btn);color:var(--s-btnt);font:500 17px/1 var(--fp);transition:opacity .2s,transform .12s}
+.s-btn:active{transform:scale(.98)}
+.s-btn.off{opacity:.3}
+.toast{position:absolute;left:50%;bottom:120px;transform:translateX(-50%) translateY(10px);background:rgba(44,44,46,.95);color:#fff;font:600 13px/1.3 var(--f);padding:10px 15px;border-radius:999px;opacity:0;transition:all .25s;pointer-events:none;z-index:40;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.pulse{animation:pulse 1.6s ease-out 2}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(244,122,69,.95)}100%{box-shadow:0 0 0 16px rgba(244,122,69,0)}}
+
+/* full-bleed photography fading into the screen, as on every onboarding screen */
+.ph{position:absolute;left:0;right:0;top:0;background-size:cover;background-position:center top}
+.ph i{position:absolute;inset:0;background:linear-gradient(180deg,rgba(var(--s-fade),0) 52%,rgba(var(--s-fade),.85) 86%,rgba(var(--s-fade),1) 100%)}
+.ph.strip{display:flex;gap:4px}
+.ph.strip img{flex:1;min-width:0;height:100%;object-fit:cover}
+.up{position:relative;z-index:2}
+.wl-t{font:800 25px/1.12 var(--fp);text-transform:uppercase;text-align:center;letter-spacing:-.01em}
+.wl-s{font-size:14px;color:var(--s-ink2);text-align:center;margin-top:8px}
+.g-h{font:700 26px/1.2 var(--fp);letter-spacing:-.015em}
+.g-s{font-size:13.5px;line-height:1.35;color:var(--s-ink2);margin-top:6px}
+
+/* their outlined rows: white when picked */
+.rws{display:flex;flex-direction:column;gap:9px;margin-top:18px}
+.rw{display:flex;align-items:center;gap:12px;width:100%;height:46px;border-radius:11px;box-shadow:inset 0 0 0 1px var(--s-rowb);padding:0 14px;font-size:14.5px;text-align:left;color:var(--s-ink);transition:background .15s,color .15s,transform .12s}
+.rw:active{transform:scale(.985)}
+.rw .rd{margin-left:auto;flex:none;width:19px;height:19px;border-radius:50%;box-shadow:inset 0 0 0 1.3px var(--s-ink3);display:grid;place-items:center}
+.rw .rd svg{width:11px;height:11px;stroke:var(--s-sel);stroke-width:3.6;fill:none;opacity:0}
+.rw.on{background:var(--s-sel);color:var(--s-selt);box-shadow:none}
+.rw.on .rd{background:var(--s-selt);box-shadow:none}
+.rw.on .rd svg{opacity:1}
+.rw.big{height:62px;padding:0 14px 0 8px}
+.rw.big img{width:46px;height:46px;border-radius:9px;object-fit:cover;flex:none}
+.rw.big b{display:block;font-size:15px;font-weight:600;line-height:1.2}
+.rw.big small{display:block;font-size:12.5px;opacity:.62;margin-top:2px;line-height:1.25}
+
+/* ATT and notifications: iOS system alerts */
+.sys{position:absolute;inset:0;z-index:20;background:rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;font-family:-apple-system,sans-serif}
+.sys-in{width:300px;border-radius:30px;background:var(--s-sheet);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);padding:20px 16px 14px;color:var(--s-ink);box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.sys-in .gl{position:relative;width:52px;height:52px;border-radius:13px;background:linear-gradient(160deg,#FFA43A,#F26B1D);display:grid;place-items:center;color:#fff}
+.sys-in .gl svg{width:28px;height:28px}
+.sys-in .gl span{position:absolute;right:-6px;bottom:-5px;width:24px;height:24px;border-radius:50%;background:#2F7CF6;display:grid;place-items:center;font-size:12px;border:2px solid #3a3a3c}
+.sys-in h5{font-size:16.5px;font-weight:600;line-height:1.3;margin-top:12px}
+.sys-in p{font-size:13.5px;line-height:1.38;color:var(--s-ink2);margin-top:6px}
+.sys-in button{display:block;width:100%;height:44px;border-radius:999px;background:rgba(120,120,128,.24);font-size:16px;font-weight:500;margin-top:8px;color:var(--s-ink)}
+.sys-in button:first-of-type{margin-top:14px}
+.sys-in .two{display:flex;gap:8px;margin-top:14px}
+.sys-in .two button{margin:0}
+
+/* loader: their percentage ring */
+.ld{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:40px}
+.rng{position:relative;width:112px;height:112px}
+.rng svg{width:112px;height:112px;transform:rotate(-90deg)}
+.rng circle{fill:none;stroke-width:4}
+.rng .bg{stroke:var(--s-line)}
+.rng .fg{stroke:var(--s-ink);stroke-linecap:round;stroke-dasharray:314;transition:stroke-dashoffset .4s linear}
+.rng b{position:absolute;inset:0;display:grid;place-items:center;font:700 26px/1 var(--fp)}
+.ld h3{font:700 26px/1.2 var(--fp);text-align:center;margin-top:34px;letter-spacing:-.015em}
+.ld-l{margin-top:24px;display:flex;flex-direction:column;gap:13px;align-items:center}
+.ld-l div{font-size:14px;color:var(--s-ink3);text-align:center;transition:color .3s;display:flex;gap:7px;align-items:center}
+.ld-l div i{font-style:normal;color:var(--s-or);opacity:0;transition:opacity .3s}
+.ld-l div.ok{color:var(--s-ink)}
+.ld-l div.ok i{opacity:1}
+.ld-l b{font-weight:600}
+
+/* their home, and the feed preview built from it */
+.hm-h{display:flex;align-items:center;justify-content:space-between;margin-top:4px}
+.hm-h h2{font:700 28px/1.1 var(--fp);letter-spacing:-.02em}
+.gp{height:34px;padding:0 14px;border-radius:999px;background:linear-gradient(90deg,#E8467C,#F0705A);color:#fff;font:600 14px/34px var(--fp)}
+.cms{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.cms img{width:100%;border-radius:12px;display:block}
+.tls{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:12px}
+.tl{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10px;color:var(--s-ink);white-space:nowrap}
+.tl span{width:100%;aspect-ratio:1;border-radius:12px;background:var(--s-tile);display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--s-line)}
+.tl span svg{width:20px;height:20px}
+.tl.hot span{box-shadow:inset 0 0 0 2px var(--s-or)}
+.tl.hot{color:var(--s-or);font-weight:600}
+.dd{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.dd span{height:32px;border-radius:9px;box-shadow:inset 0 0 0 1px var(--s-rowb);display:flex;align-items:center;justify-content:space-between;padding:0 10px;font-size:11.5px;white-space:nowrap;overflow:hidden}
+.dd span b{font-weight:600}
+.dd span.hot{box-shadow:inset 0 0 0 1.5px var(--s-or)}
+.sh{display:flex;align-items:baseline;justify-content:space-between;margin-top:16px}
+.sh b{font-size:16px;font-weight:600}
+.sh small{font-size:12px;color:var(--s-ink2)}
+.shs{font-size:11.5px;color:var(--s-ink2);margin-top:2px}
+.trs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:9px}
+.trs img{width:100%;aspect-ratio:174/304;object-fit:cover;border-radius:11px;display:block}
+.fd-h{font:700 26px/1.15 var(--fp);letter-spacing:-.015em;margin-top:6px}
+.fd-s{font-size:13px;color:var(--s-ink2);margin-top:5px}
+.tabbar{flex:none;margin:0 14px 22px;height:62px;border-radius:999px;background:var(--s-tile);box-shadow:inset 0 0 0 1px var(--s-line);display:grid;grid-template-columns:repeat(4,1fr);align-items:center;position:relative;z-index:4}
+.tabbar span{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:var(--s-ink2)}
+.tabbar span svg{width:19px;height:19px}
+.tabbar span.on{color:var(--s-ink)}
+
+/* paywall: their video, the orange PRO pill, dark plan cards */
+.pwvid{position:absolute;left:0;right:0;top:0;height:350px;width:100%;object-fit:cover;object-position:center 30%}
+.pwfade{position:absolute;left:0;right:0;top:0;height:352px;background:linear-gradient(180deg,rgba(var(--s-fade),0) 45%,rgba(var(--s-fade),.9) 85%,rgba(var(--s-fade),1) 100%);pointer-events:none}
+.pw-x{position:absolute;right:22px;top:56px;z-index:8;width:32px;height:32px;display:grid;place-items:center;color:rgba(255,255,255,.75)}
+.pw-x svg{width:20px;height:20px}
+.pw-h{font:600 26px/1.22 var(--fp);text-align:center;letter-spacing:-.01em;border-radius:12px;padding:2px 0}
+.pro{display:inline-block;height:28px;padding:0 10px;border-radius:999px;background:var(--s-or);color:#fff;font:700 14px/28px var(--fp);vertical-align:3px;margin-left:2px;letter-spacing:.02em}
+.pw-s{font-size:13.5px;text-align:center;margin-top:6px;color:var(--s-ink)}
+.rv{background:var(--s-plan);border-radius:12px;padding:10px 12px;margin-top:12px;box-shadow:inset 0 0 0 1px var(--s-line)}
+.rv .t{display:flex;align-items:center;gap:8px}
+.rv .t b{font-size:13.5px;font-weight:600}
+.rv .st{color:var(--s-or);letter-spacing:1px;font-size:11.5px}
+.rv .t small{font-size:10.5px;color:var(--s-ink3);margin-left:auto}
+.rv p{font-size:12px;line-height:1.35;margin-top:4px;color:var(--s-ink)}
+.pls{margin-top:12px;display:flex;flex-direction:column;gap:12px;border-radius:13px}
+.pl{position:relative;display:flex;align-items:center;gap:12px;width:100%;height:58px;border-radius:13px;background:var(--s-plan);padding:0 14px;box-shadow:inset 0 0 0 1px var(--s-line);text-align:left;color:var(--s-ink)}
+.pl.on{box-shadow:inset 0 0 0 1.6px var(--s-or)}
+.pl .r{flex:none;width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1.4px var(--s-ink3)}
+.pl.on .r{box-shadow:inset 0 0 0 1.6px var(--s-ink);background:radial-gradient(circle,var(--s-ink) 0 4.5px,transparent 5px)}
+.pl b{display:block;font-size:15px;font-weight:600}
+.pl small{display:block;font-size:11px;color:var(--s-ink2);margin-top:2px}
+.pl .pp{margin-left:auto;white-space:nowrap;font-size:15px;font-weight:600}
+.pl .pp span{font-size:11px;font-weight:400;color:var(--s-ink2);margin-left:3px}
+.pl .tg{position:absolute;right:12px;top:-9px;background:var(--s-or);color:#fff;font:800 9.5px/1 var(--fp);letter-spacing:.05em;padding:5px 7px;border-radius:5px;text-transform:uppercase}
+.rn{font-size:10.5px;color:var(--s-ink3);text-align:center;margin-top:10px}
+.lk{display:flex;justify-content:space-between;font-size:10.5px;color:var(--s-ink3);margin-top:12px;padding:0 4px}
+.cap-today{margin:14px 0 2px;border:1.5px dashed var(--s-ink3);border-radius:13px;padding:10px 12px;text-align:center;font-size:12px;color:var(--s-ink2);line-height:1.5;font-family:var(--f)}
+.dd span svg{width:12px;height:12px;flex:none;margin-left:4px}
+.dd span em{font-style:normal;overflow:hidden;text-overflow:ellipsis}
+.ph.late i{background:linear-gradient(180deg,rgba(var(--s-fade),0) 80%,rgba(var(--s-fade),1) 100%)}
+.ideas{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:56px}
+@media(max-width:800px){.ideas{grid-template-columns:1fr}}
+.idea{background:var(--cream);border-radius:16px;padding:22px 24px;cursor:pointer;transition:background .15s}
+.idea:hover{background:var(--cream2)}
+.idea:last-child{grid-column:1/-1}
+.idea .n{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-lift);font-weight:600}
+.idea h3{font-size:19px;font-weight:600;letter-spacing:-.02em;margin-top:4px;line-height:1.3;color:var(--ink)}
+.idea p{font-size:14.5px;color:var(--muted);margin-top:6px;line-height:1.55}
+.idea .kept{font-size:13px;color:var(--muted);margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.qr{position:relative;overflow:hidden;display:flex;gap:26px;align-items:center;color:#fff;border-radius:20px;padding:30px 32px;margin-top:40px;flex-wrap:wrap;background:#0B0B0C}
+.qr>*{position:relative;z-index:2}
+.qr img.code{width:135px;height:135px;background:#fff;border-radius:12px;image-rendering:pixelated}
+.qr h3{font-size:24px;font-weight:600;letter-spacing:-.02em}
+.qr p{font-size:15px;color:rgba(255,255,255,.82);margin-top:4px;max-width:520px}
+.qr .demo{margin-left:auto;background:#fff;color:var(--ink);height:48px;padding:0 24px;font-size:16px}
+@media(max-width:1080px){.qr img.code{display:none}}
+@media(max-width:700px){.qr .demo{margin-left:0}}
+</style>
+</head>
+<body>
+
+<nav class="nav"><div class="nav-in">
+  <span class="logo"><img src="img/icon.png" alt="">PixVideo AI</span>
+  <span class="sep"></span><span class="lbl">Growth audit · by Adapty</span>
+  <div class="tabs"><button data-v="over" class="on">Overview</button><button data-v="pw">Prototype</button></div>
+  <a class="demo" href="https://calendly.com/d/cty4-37z-zqj" target="_blank" rel="noopener">Book a demo</a>
+</div></nav>
+
+<!-- ======================= OVERVIEW ======================= -->
+<div class="view on" id="view-over">
+  <header class="hero hero-frame">
+    <div class="drift" id="drift" aria-hidden="true"></div>
+    <div class="wrap hero-in">
+      <div>
+        <div class="eyebrow">Growth audit · December 2026 · Prepared by Adapty</div>
+        <h1>People come to animate a photo or film a dance trend. <em>Every one of them meets “Create with PRO”.</em></h1>
+        <p class="lead">Your first launch asks one question, gender, then a loader and a reviews screen with the notification prompt on top, then the paywall: USD 7.99 for the first week and USD 11.99 a week after, or USD 59.99 a year. Close it and a second paywall offers 50% off the first week. Here is a first launch that asks what they came to make, shows their feed before the price and opens Pro on it. Your design, your prices.</p>
+        <div class="cta-row">
+          <button class="btn-w" data-open="pw">Open the three flows</button>
+          <button class="btn-o" data-walk>▶ Watch the 30-second walkthrough</button>
+        </div>
+        <p class="byline">Built from your live iOS flow and your App Store listing.</p>
+      </div>
+      <div class="fan" aria-hidden="true">
+        <img src="img/shot-welcome.jpg" style="left:0;top:70px;transform:rotate(-8deg)" alt="">
+        <img src="img/shot-pw.jpg" style="left:29%;top:16px;transform:rotate(-1deg);z-index:2" alt="">
+        <img src="img/shot-home.jpg" style="left:58%;top:80px;transform:rotate(7deg)" alt="">
+        <img class="j" src="img/icon.png" alt="">
+      </div>
+    </div>
+  </header>
+
+  <div class="stats"><div class="wrap">
+    <div class="stat"><b><i>★</i> 4.2</b><span>from 258 ratings on the Russian App Store</span></div>
+    <div class="stat"><b>#154</b><span>in Photo &amp; Video on the Russian App Store</span></div>
+    <div class="stat"><b>1</b><span>question before the price: gender</span></div>
+    <div class="stat"><b>2</b><span>paywalls before Home</span></div>
+  </div></div>
+
+  <section class="sec"><div class="wrap about">
+    <div>
+      <div class="kick">What this is</div>
+      <h2 class="sec-h">We walked your first launch and rebuilt <b>the screens between the install and Home</b>.</h2>
+      <p class="sec-p">Adapty powers subscriptions for 30,000+ apps, so we see what moves purchases across the market. Nearly 500 apps build their paywalls and onboarding in Adapty Flow Builder, and millions of dollars in subscription revenue pass through it every month. For PixVideo AI we looked at what your store page promises and what a new install actually meets.</p>
+      <div class="flowp">
+        <div class="k2">Your first launch today</div>
+        <div><i>1</i><span>“Your perfect shot, straight from the studio”. <b>Kept.</b></span></div>
+        <div><i>2</i><span>Select your gender, with the tracking prompt on top. <b>Kept, the tracking prompt stays first.</b></span></div>
+        <div><i>3</i><span>Let AI create for you, then Setting up recommendations. <b>Kept. The loader now reads the answers back.</b></span></div>
+        <div><i>4</i><span>Your reviews, with the notification prompt over them. <b>The reviews move to the paywall, the prompt to Home.</b></span></div>
+        <div><i>5</i><span>Create with PRO: Weekly or Yearly. <b>Kept: same plans, same prices, no trial added.</b></span></div>
+        <div><i>6</i><span>50% Off Your First Week, on X. <b>Removed: X goes straight to Home.</b></span></div>
+      </div>
+    </div>
+    <div>
+      <div class="note"><h4><i>1</i>Your design, not ours</h4><p>Your black screens with photography fading into them, the white rounded buttons, the outlined option rows that turn white when picked, the percentage ring, your paywall video, the orange PRO pill and Best value tag, your Home with Creator’s Mode and Trends.</p></div>
+      <div class="note"><h4><i>2</i>Your prices, as published</h4><p>USD 7.99 for the first week, then USD 11.99 a week, or USD 59.99 a year (1,15 US$ a week), exactly as your paywall showed them on the storefront we recorded. Weekly stays preselected. No trial: your listing says subscriptions don’t include one.</p></div>
+      <div class="note"><h4><i>3</i>You may have tested some of this</h4><p>We cannot see your experiment history. Tell us what you already ran and we will go deeper on the rest.</p></div>
+    </div>
+  </div></section>
+
+  <section class="sec" id="ads" style="padding-top:0"><div class="wrap">
+    <div class="kick">Where your installs come from</div>
+    <h2 class="sec-h">Four things to make. <b>One “Create with PRO” for all of them.</b></h2>
+    <p class="sec-p">Your App Store screenshots sell four different things: bringing a photo to life, viral dance videos, video from a description, and studio photos. Each install wants one of them. Each one meets the same gender question and the same paywall.</p>
+    <div class="noads"><b>No ads to show.</b> On 18 December 2026 the Meta Ad Library listed PixVideo ads from March and April 2026, but none of their creatives can be viewed any more. So each phone below follows one of your App Store screenshots instead of an ad. Send us your top campaigns and we will key a flow to each.</div>
+    <div class="libs" id="libs"></div>
+    <p class="lib-foot">Adapty can pick the flow at first open from the campaign the install came from, through the attribution you already run. A new campaign gets its own first screens the same day, with no app release.</p>
+  </div></section>
+
+  <section class="sec" style="padding-top:0"><div class="wrap">
+    <div class="kick">The five ideas</div>
+    <h2 class="sec-h">Ranked by what we would <b>test first</b>.</h2>
+    <p class="sec-p">Tap any of them to open that screen on all three phones.</p>
+    <div class="list" id="list"></div>
+  </div></section>
+
+  <section class="sec" style="padding-top:0"><div class="wrap">
+    <div class="kick">Potential outcome</div>
+    <h2 class="sec-h">Five ideas, <b>one first launch per thing they came to make</b>.</h2>
+    <div class="outc">
+      <div class="osh">
+        <img src="img/as-3.jpg" alt="">
+        <div class="k">Run together</div>
+        <h3>They see their own feed before the price, and the price talks about what they came to make</h3>
+        <div class="nums"><div><b>+15–20%</b><span>purchases, top idea</span></div><div><b>+10–15%</b><span>ARPU, more on Yearly</span></div></div>
+        <p class="cap">Ranges are per idea and do not add up. Each flow is its own A/B test against today’s, judged on revenue per install.</p>
+      </div>
+      <div class="dos">
+        <div class="do"><div class="k">Do this week</div><h4>One question, one headline</h4><p>“What do you want to create?” in the words of your App Store screenshots, and the Pro headline follows the answer. Built in Flow Builder, live without an app release.</p></div>
+        <div class="do"><div class="k">Then</div><h4>One paywall, then Home</h4><p>Closing Pro goes straight to Home, and the notification prompt waits there. A second paywall on close is a growing App Review risk.</p></div>
+        <div class="do"><div class="k">And measure</div><h4>Judge on revenue and refunds</h4><p>Adapty reports purchases, refunds and revenue per install for each flow, so the winner is the one that keeps its buyers.</p></div>
+      </div>
+    </div>
+    <div class="endcta"><button class="btn-k" data-open="pw">Open the prototype</button><a class="btn-l" href="https://calendly.com/d/cty4-37z-zqj" target="_blank" rel="noopener">Book a demo</a></div>
+    <p class="foot">Impact ranges are Adapty’s expected effect from teardowns and A/B tests across subscription apps, not measured lift for PixVideo AI. Screens, copy, photography, the reviews, the tracking prompt text and today’s two paywalls come from the PixVideo AI iOS app as recorded on 18 December 2026; prices were shown in US$ (USD 7.99 for the first week then USD 11.99 a week, USD 59.99 a year, 1,15 US$ a week), so the prototype keeps the recorded ones. 4.2 from 258 ratings, the #154 Photo &amp; Video rank, “subscriptions do not include a free trial” and the six store screenshots come from the Russian App Store listing, read 18 December 2026; the screenshot headlines are our translations. “Save 90%” is USD 59.99 against 52 × USD 11.99 = USD 623.48. The paywall background is a clip of your own paywall video. Light mode is our approximation; we only saw the app in dark mode.</p>
+  </div></section>
+</div>
+
+<!-- ======================= PROTOTYPE ======================= -->
+<div class="view" id="view-pw">
+  <div class="wrap pwv">
+    <div class="kick">Prototype · one first launch per thing they came to make</div>
+    <h1>Three installs. <b>Three paywalls.</b></h1>
+    <p class="sub">One install for each of three things your App Store screenshots sell. Same screens, same prices. Tap the steps, or tap inside any phone: answer the tracking prompt, pick gender, say what you want to make, watch the feed take shape, choose a plan, close it.</p>
+    <div class="tools">
+      <div class="seg" id="theme"><button data-th="dark" class="on">Dark</button><button data-th="light">Light</button></div>
+      <button class="wt" id="wt" data-walk>▶ 30-second walkthrough</button>
+    </div>
+    <div class="steps" id="steps">
+      <button data-st="today" class="td">Today</button><button data-st="welcome">1 · Welcome</button><button data-st="gender">2 · Gender</button><button data-st="create">3 · Create</button><button data-st="letai">4 · Let AI create</button><button data-st="load">5 · Setting up</button><button data-st="feed">6 · Your feed</button><button data-st="pw" class="on">7 · Pro</button><button data-st="home">8 · Home</button>
+    </div>
+    <p class="stcap" id="stcap"></p>
+    <div class="dcap" id="dcap"><div class="dcap-in"><span id="dtx"></span><div class="pr"><i id="dpr"></i></div></div></div>
+    <div class="trio" id="trio"></div>
+    <div class="ideas" id="ideas"></div>
+    <div class="qr">
+      <img class="code" src="img/qr.svg" alt="QR code to this prototype">
+      <div><h3>Try it on your phone</h3><p>Scan to open the three flows in your hand. Every screen is buildable in Adapty Flow Builder and testable against today’s.</p></div>
+      <a class="demo" href="https://calendly.com/d/cty4-37z-zqj" target="_blank" rel="noopener">Book a demo</a>
+    </div>
+  </div>
+</div>
+
+<script>
+var $=function(s,r){ return (r||document).querySelector(s); }, $$=function(s,r){ return [].slice.call((r||document).querySelectorAll(s)); };
+function SV(d,w){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+(w||2)+'" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>'; }
+var CHK='<svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var G={ theme:'dark', step:'pw' };
+var IC={
+ x:'<path d="M18 6 6 18M6 6l12 12"/>', chev:'<path d="m6 9 6 6 6-6"/>',
+ rbg:'<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>',
+ enh:'<path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/><path d="M9 12l2 2 4-4"/>',
+ mot:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 9h4M3 15h4M17 9h4M17 15h4"/>',
+ sal:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/>',
+ home:'<path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>', spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/>',
+ grid:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+ user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>', renew:'<path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/>',
+ track:'<path d="M6 18a3 3 0 1 0 0-.01M18 6a3 3 0 1 0 0-.01"/><path d="M8.5 16.5c4-1 3-8 7-9"/>'
+};
+
+/* what they came to make: the four things your App Store screenshots sell */
+var USE={
+ photo:{t:'Bring a photo to life', s:'Turn any photo into a video', img:'letai.jpg', tool:'mot', toolN:'Motion', feed:'Motion', head:'Bring your photos to life with', ln:'Lining up <b>Motion</b> for your photo', why:'bring a photo to life', tr:['tr-cash','tr-tears','tr-frosty']},
+ dance:{t:'Make a viral dance video', s:'From one photo to a dance clip', img:'tr-frosty.jpg', tool:'mot', toolN:'Trends', feed:'Dance trends', head:'Make viral dance videos with', ln:'Picking <b>dance trends</b> like Frosty Dance Crew', why:'make a dance video', tr:['tr-frosty','tr-cash','tr-tears']},
+ prompt:{t:'Describe a scene, get a video', s:'Creator’s Mode, from your words', img:'cm-video.jpg', tool:'vid', toolN:'Creator’s Mode Video', feed:'Creator’s Mode', head:'Turn your words into video with', ln:'Opening <b>Creator’s Mode Video</b>', why:'turn words into video', tr:['tr-tears','tr-frosty','tr-cash']},
+ portrait:{t:'AI photos and portraits', s:'Your perfect shot, from the studio', img:'welcome.jpg', tool:'sal', toolN:'AI Salon', feed:'Portraits', head:'Get studio portraits with', ln:'Opening <b>Creator’s Mode Photo</b>', why:'get studio photos', tr:['tr-cash','tr-tears','tr-frosty']}
+};
+var UORD=['photo','dance','prompt','portrait'];
+var GEN=['Female','Male','Another variant','Skip'];
+function gWord(g){ return g==='Female'?'women’s':g==='Male'?'men’s':'all'; }
+function gChip(g){ return g==='Female'?'Woman':g==='Male'?'Man':'All'; }
+/* your three onboarding reviews, verbatim */
+var REV={
+ photo:['Amazingly beautiful','Wonam66','It makes any picture look flawless. I’ve tried other apps, but I always end up coming back to this one!'],
+ dance:['Fantastic','Boniva28','Say goodbye to expensive studio photoshoots!'],
+ prompt:['Amazingly beautiful','Wonam66','It makes any picture look flawless. I’ve tried other apps, but I always end up coming back to this one!'],
+ portrait:['Definitely worth the money!','Annie2001off','Professional portraits that save you time and money']
+};
+var PRICE={ w:'USD 7.99', wthen:'then USD 11.99/week', y:'USD 59.99', yw:'1,15 US$/week' };
+
+/* the three phones: one per App Store screenshot */
+var PH=[
+ { id:'photo', use:'photo', g:'Female', ring:'#F47A45', as:3, ru:'Оживите Свои Фотографии', en:'Bring your photos to life', sub:'Turn any photo into a video', lab:['Came to animate a photo','Picks “Bring a photo to life”. The feed opens on Motion, and Pro says “Bring your photos to life with PRO”.'] },
+ { id:'dance', use:'dance', g:'Male', ring:'#E64E75', as:4, ru:'Вирусные Видео-Танцы', en:'Viral video dances', sub:'From a photo to a dance clip', lab:['Came for a dance trend','Picks “Make a viral dance video”. The loader picks men’s dance trends, and Pro leads with them.'] },
+ { id:'prompt', use:'prompt', g:'Female', ring:'#9735CA', as:6, ru:'Видео ПРО Уровня', en:'PRO-level video', sub:'Describe the scene of your dreams', lab:['Came to make video from words','Picks “Describe a scene, get a video”. The feed opens on Creator’s Mode Video.'] }
+];
+var SRC=[
+ { today:'Gender, Let AI create for you, the loader, the reviews screen with the notification prompt, then “Create with PRO”. Nothing about animating a photo on the way.', reb:'They pick “Bring a photo to life”. The loader lines up Motion, the feed opens on it, and Pro opens on “Bring your photos to life with PRO”.' },
+ { today:'The same screens and the same “Create with PRO”. The dance trends wait on Home, behind two paywalls.', reb:'They pick “Make a viral dance video”. The loader picks dance trends for their gender, and the feed shows them before the price.' },
+ { today:'The same screens. Creator’s Mode Video is the second tile on Home, after both paywalls.', reb:'They pick “Describe a scene, get a video”. The feed opens on Creator’s Mode Video, and Pro says “Turn your words into video with PRO”.' }
+];
+
+var IDEAS=[
+ { t:'Ask what they came to make, and name it on the paywall', p:'Today the only question is gender, and everyone reads “Create with PRO”. Your store screenshots sell four different things. Here one question in their words (“Bring a photo to life”, “Make a viral dance video”) writes the headline, “Bring your photos to life with PRO”, and decides which tool the feed opens on.', o:'CR +15–20%', u:'to purchase', st:'pw', hl:'head', kept:'Kept: your paywall video, the orange PRO pill, your white Continue button.' },
+ { t:'Let the loader and the feed use the answers', p:'Today “Setting up recommendations” shows the same four lines to everyone, then a ratings screen. Here the lines name their answers (“Selecting women’s styles”, “Lining up Motion for your photo”), then their feed appears with the tool they picked, before any price.', o:'CR +10–15%', u:'to purchase', st:'load', hl:'ld', kept:'Kept: your percentage ring, your Home with Creator’s Mode and Trends.' },
+ { t:'Ask for notifications after the paywall', p:'Today the notification prompt pops over your reviews screen, the step right before the price. Here it waits until they buy or close Pro and land on Home. The tracking prompt stays where it is, on the gender screen.', o:'CR +10–15%', u:'to purchase', st:'home', hl:'notif', kept:'Kept: the iOS prompt and its wording.' },
+ { t:'Put your reviews next to the price', p:'Today your three reviews sit two screens before the paywall, under the notification prompt. Here one of them, matched to what they came to make, sits between the headline and the plans, word for word from your onboarding.', o:'CR +10–15%', u:'to purchase', st:'pw', hl:'proof', kept:'Kept: the reviews verbatim, your orange stars.' },
+ { t:'Say how much Yearly saves', p:'Today the Yearly card says “Best value” and 1,15 US$ a week. Here the tag says “Best value · Save 90%”: USD 59.99 a year against 52 weeks at USD 11.99, your weekly price after the first week. Same plans, same prices, Weekly still preselected.', o:'CR +5–15% · ARPU +10–15%', u:'more on Yearly', st:'pw', hl:'plans', kept:'Kept: your dark plan cards, the orange outline and tag.' }
+];
+
+var TCAP={
+ today:'<b>Today:</b> the paywall every install meets. Its X opens a second one, “50% Off Your First Week”, with a 24-hour timer.',
+ welcome:'<b>Step 1. Kept:</b> your welcome screen. Tap Start on any phone.',
+ gender:'<b>Step 2. Kept:</b> your gender question, with the tracking prompt still on top.',
+ create:'<b>Step 3. Proposed:</b> one new question, in the words of your App Store screenshots. Each phone arrives with a likely answer.',
+ letai:'<b>Step 4. Kept:</b> Let AI create for you.',
+ load:'<b>Step 5. Proposed:</b> your loader reads their answers back.',
+ feed:'<b>Step 6. Proposed:</b> their feed before the price, opened on the tool they came for.',
+ pw:'<b>Step 7. Proposed:</b> Pro names what they came to make, with your review beside the plans. Tap X: it closes straight into Home.',
+ home:'<b>Step 8. Proposed:</b> Home, and only now the notification prompt.'
+};
+
+var COL=PH.map(function(){ return {}; });
+function initCol(i){ var c=COL[i]; c.use=PH[i].use; c.g=PH[i].g; c.plan='w'; c.ld=0; c.att=false; c.notif=false; return c; }
+PH.forEach(function(p,i){ initCol(i); });
+
+function sb(ov){ return '<div class="sb'+(ov?' ov':'')+'"><span>9:41</span><i class="isl"></i><span class="ic"><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".5" y=".5" width="21" height="11" rx="3.5" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="2" fill="currentColor"/></svg></span></div>'; }
+function photo(img,h,pos,cl){ return '<div class="ph'+(cl?' '+cl:'')+'" style="height:'+h+'px;background-image:url(img/'+img+');'+(pos?'background-position:'+pos:'')+'"><i></i></div>'; }
+function btn(act,txt,off){ return '<div class="scr-foot"><button class="s-btn'+(off?' off':'')+'" data-act="'+act+'">'+txt+'</button></div>'; }
+
+function scrWelcome(i){
+  return photo('welcome.jpg',500)+sb(1)+'<div class="scr-body colm end"><div class="up"><div class="wl-t">Your perfect shot,<br>straight from the<br>studio</div><p class="wl-s">Designed for every occasion</p></div></div>'+btn('start','Start');
+}
+function scrGender(i){
+  var c=COL[i];
+  return photo('gender.jpg',360)+sb(1)+'<div class="scr-body colm end"><div class="up"><div class="g-h">Select your gender</div><p class="g-s">This will help us improve personalized recommendations.</p>'+
+   '<div class="rws">'+GEN.map(function(g){ return '<button class="rw'+(c.g===g?' on':'')+'" data-act="g" data-g="'+g+'">'+g+'<span class="rd">'+CHK+'</span></button>'; }).join('')+'</div></div></div>'+btn('gnext','Continue',!c.g)+
+   (c.att?'<div class="sys"><div class="sys-in"><div class="gl">'+SV(IC.track,2)+'<span>✋</span></div><h5>Allow “PixVideo AI” to track your activity across other companies’ apps and websites?</h5><p>Your device identifier helps us measure advertising performance and understand which campaigns lead to subscriptions and token purchases.</p><button data-act="att">Ask App Not to Track</button><button data-act="att" data-yes="1">Allow</button></div></div>':'');
+}
+function scrCreate(i){
+  var c=COL[i];
+  return '<div class="ph strip" style="height:210px"><img src="img/tr-cash.jpg" alt=""><img src="img/tr-tears.jpg" alt=""><img src="img/tr-frosty.jpg" alt=""><i></i></div>'+sb(1)+
+   '<div class="scr-body colm end"><div class="up"><div class="g-h">What do you want to create?</div><p class="g-s">We’ll set up your feed around it.</p>'+
+   '<div class="rws" data-hl="use">'+UORD.map(function(k){ var u=USE[k]; return '<button class="rw big'+(c.use===k?' on':'')+'" data-act="use" data-u="'+k+'"><img src="img/'+u.img+'" alt=""><span><b>'+u.t+'</b><small>'+u.s+'</small></span><span class="rd">'+CHK+'</span></button>'; }).join('')+'</div></div></div>'+btn('cnext','Continue');
+}
+function scrLetAI(i){
+  return photo('letai.jpg',640,'','late')+sb(1)+'<div class="scr-body colm end"><div class="up"><div class="wl-t">Let AI create for you</div><p class="wl-s">Your perfect shot, generated in seconds</p></div></div>'+btn('lnext','Continue');
+}
+function loadLines(i){ var c=COL[i], u=USE[c.use]; return ['Selecting <b>'+gWord(c.g)+'</b> styles…', u.ln+'…', 'Curating looks for “'+u.t+'”…', 'Populating your feed…']; }
+function scrLoad(i){
+  var c=COL[i], ln=loadLines(i), n=c.ld||0, pc=[5,33,74,98,100][n];
+  return sb()+'<div class="scr-body colm"><div class="ld" data-hl="ld"><div class="rng"><svg viewBox="0 0 112 112"><circle class="bg" cx="56" cy="56" r="50"/><circle class="fg" cx="56" cy="56" r="50" style="stroke-dashoffset:'+(314*(1-pc/100))+'"/></svg><b>'+pc+'%</b></div><h3>Setting up<br>recommendations</h3>'+
+   '<div class="ld-l">'+ln.map(function(t,k){ return '<div'+(k<n?' class="ok"':'')+'><i>✓</i><span>'+t+'</span></div>'; }).join('')+'</div></div></div>';
+}
+function toolsRow(hot){
+  var T=[['rbg','Remove BG'],['enh','Enhancer'],['mot','Motion'],['sal','AI Salon'],['chev','Expand']];
+  return '<div class="tls">'+T.map(function(t){ return '<div class="tl'+(hot===t[0]?' hot':'')+'"><span>'+SV(IC[t[0]],1.8)+'</span>'+t[1]+'</div>'; }).join('')+'</div>';
+}
+function trends(c){ return '<div class="trs">'+USE[c.use].tr.map(function(n){ return '<img src="img/'+n+'.jpg" alt="">'; }).join('')+'</div>'; }
+function scrFeed(i){
+  var c=COL[i], u=USE[c.use], vid=u.tool==='vid';
+  return sb()+'<div class="scr-body" data-hl="feed"><div class="fd-h">Your feed is ready</div><p class="fd-s">Because you want to '+u.why+'.</p>'+
+   '<div class="dd"><span class="hot"><em>Gender: <b>'+gChip(c.g)+'</b></em>'+SV(IC.chev,2)+'</span><span class="hot"><em>For you: <b>'+u.feed+'</b></em>'+SV(IC.chev,2)+'</span></div>'+
+   '<div class="cms">'+(vid?'<img src="img/cm-video.jpg" alt="" style="box-shadow:0 0 0 2px #F47A45"><img src="img/cm-photo.jpg" alt="">':'<img src="img/cm-photo.jpg" alt=""><img src="img/cm-video.jpg" alt="">')+'</div>'+
+   toolsRow(vid?'':u.tool)+
+   '<div class="sh"><b>Trends</b><small>See all ›</small></div><p class="shs">Viral AI styles inspired by social media trends</p>'+trends(c)+'</div>'+btn('fnext','Continue');
+}
+function planHTML(i,k,orig){
+  var c=COL[i], on=c.plan===k, P=PRICE;
+  if(k==='w') return '<button class="pl'+(on?' on':'')+'" data-act="plan" data-p="w"><span class="r"></span><span><b>Weekly</b><small>'+P.wthen+'</small></span><span class="pp">'+P.w+'<span>/1 week</span></span></button>';
+  return '<button class="pl'+(on?' on':'')+'" data-act="plan" data-p="y"><span class="tg">'+(orig?'Best value':'Best value · Save 90%')+'</span><span class="r"></span><span><b>Yearly</b><small>'+P.yw+'</small></span><span class="pp">'+P.y+'<span>/year</span></span></button>';
+}
+function pwTop(act){ return '<video class="pwvid" src="img/pw-bg.mp4" poster="img/pw-bg.jpg" autoplay muted loop playsinline></video><div class="pwfade"></div>'+sb(1)+'<button class="pw-x" data-act="'+act+'" aria-label="Close">'+SV(IC.x,2.2)+'</button>'; }
+function pwFoot(act){ return '<div class="scr-foot"><button class="s-btn" data-act="'+act+'">Continue</button><div class="lk"><span>Privacy Policy</span><span>Restore Purchases</span><span>Terms of Use</span></div></div>'; }
+function scrPW(i){
+  var c=COL[i], u=USE[c.use], r=REV[c.use];
+  return pwTop('x')+'<div class="scr-body" style="padding-top:236px">'+
+   '<div class="pw-h" data-hl="head">'+u.head+' <span class="pro">PRO</span></div><p class="pw-s">Access premium AI tools and features.</p>'+
+   '<div class="rv" data-hl="proof"><div class="t"><b>'+r[0]+'</b><span class="st">★★★★★</span><small>'+r[1]+'</small></div><p>'+r[2]+'</p></div>'+
+   '<div class="pls" data-hl="plans">'+planHTML(i,'w')+planHTML(i,'y')+'</div>'+
+   '<p class="rn">↻ Subscription renews automatically. Cancel anytime</p></div>'+pwFoot('buy');
+}
+function scrToday(i){
+  return pwTop('tx')+'<div class="scr-body" style="padding-top:262px">'+
+   '<div class="pw-h">Create with <span class="pro">PRO</span></div><p class="pw-s">Access premium AI tools and features.</p>'+
+   '<div class="pls" style="margin-top:16px">'+planHTML(i,'w',1)+planHTML(i,'y',1)+'</div>'+
+   '<p class="rn">↻ Subscription renews automatically. Cancel anytime</p>'+
+   '<div class="cap-today">The same screen for every install. X opens a second paywall: “50% Off Your First Week”, USD 5.99, with a 24-hour timer.</div></div>'+pwFoot('tbuy');
+}
+function scrHome(i){
+  var c=COL[i], u=USE[c.use];
+  return sb()+'<div class="scr-body"><div class="hm-h"><h2>Home</h2><button class="gp" data-act="gp">Get Pro</button></div>'+
+   '<div class="cms"><img src="img/cm-photo.jpg" alt=""><img src="img/cm-video.jpg" alt=""></div>'+toolsRow(u.tool==='vid'?'':u.tool)+
+   '<div class="dd"><span><em>Gender: <b>'+gChip(c.g)+'</b></em>'+SV(IC.chev,2)+'</span><span><em>Feed: <b>'+u.feed+'</b></em>'+SV(IC.chev,2)+'</span></div>'+
+   '<div class="sh"><b>Trends</b><small>See all ›</small></div><p class="shs">Viral AI styles inspired by social media trends</p>'+trends(c)+'</div>'+
+   '<div class="tabbar"><span class="on">'+SV(IC.home,1.8)+'Home</span><span>'+SV(IC.spark,1.8)+'AI Tools</span><span>'+SV(IC.grid,1.8)+'History</span><span>'+SV(IC.user,1.8)+'Profile</span></div>'+
+   (c.notif?'<div class="sys"><div class="sys-in" data-hl="notif"><h5 style="margin-top:0">“PixVideo AI” Would Like to Send You Notifications</h5><p>Notifications may include alerts, sounds, and icon badges. These can be configured in Settings.</p><div class="two"><button data-act="notif">Don’t Allow</button><button data-act="notif" data-n="1">Allow</button></div></div></div>':'');
+}
+
+function phoneHTML(i){
+  var c=COL[i], s=c.scr, inner;
+  if(s==='welcome') inner=scrWelcome(i); else if(s==='gender') inner=scrGender(i); else if(s==='create') inner=scrCreate(i); else if(s==='letai') inner=scrLetAI(i);
+  else if(s==='load') inner=scrLoad(i); else if(s==='feed') inner=scrFeed(i); else if(s==='today') inner=scrToday(i); else if(s==='home') inner=scrHome(i); else inner=scrPW(i);
+  return '<div class="phone'+(G.theme==='light'?' lt':'')+'"><section class="scr" data-s="'+s+'">'+inner+'<div class="toast"></div></section></div>';
+}
+function drawCol(i,keep){
+  var box=$('#trio .tcol[data-i="'+i+'"] .pbox'); if(!box) return;
+  var ph=box.querySelector('.phone'), b=box.querySelector('.scr-body'), y=b?b.scrollTop:0;
+  var tmp=document.createElement('div'); tmp.innerHTML=phoneHTML(i);
+  if(ph) box.replaceChild(tmp.firstChild,ph); else box.insertBefore(tmp.firstChild,box.firstChild);
+  if(keep){ var nb=box.querySelector('.scr-body'); if(nb) nb.scrollTop=y; }
+  var v=box.querySelector('video'); if(v){ v.muted=true; var p=v.play(); if(p&&p.catch) p.catch(function(){}); }
+  if(COL[i].scr==='load') runLoad(i);
+}
+function go(i,s){ var c=COL[i]; clearTimeout(c.lt); c.scr=s; if(s==='load') c.ld=0; drawCol(i); }
+function runLoad(i){
+  var c=COL[i], n=4, k=walk.on?0.5:1;
+  clearTimeout(c.lt);
+  c.lt=setTimeout(function step(){
+    if(c.scr!=='load') return;
+    if(c.ld<n){ c.ld++; var box=$('#trio .tcol[data-i="'+i+'"]'), pc=[5,33,74,98,100][c.ld];
+      $$('.ld-l div',box).forEach(function(d,j){ d.classList.toggle('ok',j<c.ld); });
+      var fg=$('.rng .fg',box); if(fg) fg.style.strokeDashoffset=314*(1-pc/100); var t=$('.rng b',box); if(t) t.textContent=pc+'%';
+      c.lt=setTimeout(step,640*k); }
+    else { c.lt=setTimeout(function(){ if(c.scr==='load') go(i,'feed'); },550*k); }
+  },650*k);
+}
+function renderTrio(){
+  $('#trio').innerHTML=PH.map(function(p,i){
+    return '<div class="tcol" data-i="'+i+'" style="--ring:'+p.ring+'"><div class="apill"><span class="mt">Wants</span><span class="tx">'+USE[p.use].t+'</span></div><div class="pbox"><i class="finger"></i></div><div class="tlab"><b>'+p.lab[0]+'</b><span>'+p.lab[1]+'</span></div></div>';
+  }).join('');
+  PH.forEach(function(p,i){ drawCol(i); });
+}
+function paintSteps(){ $$('#steps button').forEach(function(b){ b.classList.toggle('on',b.dataset.st===G.step); }); $('#stcap').innerHTML=TCAP[G.step]||''; $$('#trio .tcol').forEach(function(t){ t.classList.toggle('ring',G.step!=='today'); }); }
+function setStep(st){ G.step=st; PH.forEach(function(p,i){ initCol(i); COL[i].scr=st; COL[i].att=(st==='gender'); COL[i].notif=(st==='home'); }); paintSteps(); PH.forEach(function(p,i){ clearTimeout(COL[i].lt); drawCol(i); }); }
+function toast(i,m){ var e=$('#trio .tcol[data-i="'+i+'"] .toast'); if(!e) return; e.textContent=m; e.classList.add('show'); clearTimeout(e._t); e._t=setTimeout(function(){ e.classList.remove('show'); },1900); }
+
+/* taps inside a phone change only that phone */
+document.addEventListener('click',function(e){
+  var t=e.target.closest('[data-act]'); if(!t) return; var col=t.closest('.tcol'); if(!col) return;
+  var i=+col.dataset.i, c=COL[i], a=t.dataset.act;
+  if(a==='start'){ c.att=true; go(i,'gender'); }
+  else if(a==='att'){ c.att=false; drawCol(i); toast(i,t.dataset.yes?'Tracking allowed: this install is attributed':'Your choice is saved'); }
+  else if(a==='g'){ c.g=t.dataset.g; drawCol(i,true); }
+  else if(a==='gnext'){ if(c.att||!c.g) return; go(i,'create'); }
+  else if(a==='use'){ c.use=t.dataset.u; drawCol(i,true); }
+  else if(a==='cnext') go(i,'letai');
+  else if(a==='lnext') go(i,'load');
+  else if(a==='fnext') go(i,'pw');
+  else if(a==='plan'){ c.plan=t.dataset.p; drawCol(i,true); }
+  else if(a==='buy'){ toast(i,'Apple’s purchase sheet opens here'); setTimeout(function(){ if(c.scr==='pw'){ c.notif=true; go(i,'home'); toast(i,'Pro unlocked'); } },1000); }
+  else if(a==='x'){ c.notif=true; go(i,'home'); toast(i,'Closed straight into Home. No second paywall.'); }
+  else if(a==='notif'){ c.notif=false; drawCol(i,true); toast(i,t.dataset.n?'Notifications on':'Your choice is saved'); }
+  else if(a==='gp'){ go(i,'pw'); }
+  else if(a==='tbuy') toast(i,'Apple’s purchase sheet opens here');
+  else if(a==='tx') toast(i,'Today X opens “50% Off Your First Week”');
+});
+
+function fit(){ var w=document.documentElement.clientWidth||innerWidth; if(w<300) w=Math.max(w,(screen&&screen.width)||390,320); var sc=w>=1240?0.8:w>=900?(w-160)/(3*390):(w-48)/390; sc=Math.min(0.8,Math.max(0.42,sc)); $('#trio').style.setProperty('--sc',sc.toFixed(3)); }
+
+/* ---- App Store screenshot cards ---- */
+$('#libs').innerHTML=PH.map(function(p,i){ var s=SRC[i];
+  return '<div class="lib"><div><img class="shot" src="img/as-'+p.as+'.jpg" alt=""><span class="art-tag">Your App Store screenshot '+p.as+': “'+p.ru+'”</span></div>'+
+   '<div class="adb"><div class="hook">“'+p.en+'”</div><div class="meta">App Store screenshot '+p.as+' · “'+p.sub+'” (our translation)</div>'+
+   '<dl><dt>What they want</dt><dd>'+USE[p.use].s+'.</dd><dt>Today it lands on</dt><dd>'+s.today+'</dd><dt>In the rebuild</dt><dd>'+s.reb+'</dd></dl>'+
+   '<div class="go"><button data-adgo="'+i+'">Open its flow</button></div></div></div>'; }).join('');
+
+/* ---- idea cards and list ---- */
+function ideaRow(d){ return '<div class="row"><span class="out">'+d.o+' <small>'+d.u+'</small></span><span class="see">See it on the phones →</span></div>'; }
+$('#ideas').innerHTML=IDEAS.map(function(d,i){ return '<div class="idea" data-idea="'+i+'"><div class="n">Idea '+(i+1)+' of 5</div><h3>'+d.t+'</h3><p>'+d.p+'</p>'+ideaRow(d)+'<div class="kept">'+d.kept+'</div></div>'; }).join('');
+$('#list').innerHTML=IDEAS.map(function(d,i){ return '<div class="it" data-idea="'+i+'"><div class="em">0'+(i+1)+'</div><div><h3>'+d.t+'</h3><p>'+d.p+'</p>'+ideaRow(d)+'</div></div>'; }).join('');
+function showIdea(n){
+  var d=IDEAS[n]; stopWalk(); showView('pw'); setStep(d.st);
+  setTimeout(function(){
+    $('#trio').scrollIntoView({behavior:'smooth',block:'start'});
+    $$('#trio [data-hl="'+d.hl+'"]').forEach(function(el){
+      var b=el.closest('.scr-body'); if(b) b.scrollTop=Math.max(0,el.offsetTop-160);
+      el.classList.remove('pulse'); void el.offsetWidth; el.classList.add('pulse');
+    });
+  },80);
+}
+document.addEventListener('click',function(e){ var c=e.target.closest('[data-idea]'); if(c) showIdea(+c.dataset.idea); });
+document.addEventListener('click',function(e){ var b=e.target.closest('[data-adgo]'); if(!b) return; var n=+b.dataset.adgo; stopWalk(); showView('pw'); setStep('welcome');
+  setTimeout(function(){ var col=$('#trio .tcol[data-i="'+n+'"]'); col.scrollIntoView({behavior:'smooth',block:'center',inline:'center'}); col.querySelector('.phone').classList.add('pulse'); },80); });
+
+/* ---- views ---- */
+function showView(v){ $$('.view').forEach(function(x){ x.classList.remove('on'); }); $('#view-'+v).classList.add('on'); $$('.tabs button').forEach(function(b){ b.classList.toggle('on',b.dataset.v===v); });
+  if(v!=='pw') stopWalk();
+  var q=new URLSearchParams(location.search); q.delete('open'); if(v==='pw') q.set('view','proto'); else q.delete('view'); history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')); scrollTo(0,0); fit(); }
+$$('.tabs button').forEach(function(b){ b.addEventListener('click',function(){ showView(b.dataset.v); }); });
+$$('[data-open]').forEach(function(b){ b.addEventListener('click',function(){ showView(b.dataset.open); }); });
+$$('#steps button').forEach(function(b){ b.addEventListener('click',function(){ stopWalk(); setStep(b.dataset.st); }); });
+$$('#theme button').forEach(function(b){ b.addEventListener('click',function(){ G.theme=b.dataset.th; $$('#theme button').forEach(function(x){ x.classList.toggle('on',x===b); }); $$('#trio .phone').forEach(function(p){ p.classList.toggle('lt',G.theme==='light'); }); }); });
+
+/* ---- the 30-second walkthrough: drives the real phones ---- */
+var walk={on:false,tok:0};
+function wait(ms,tk){ return new Promise(function(res,rej){ setTimeout(function(){ tk===walk.tok?res():rej('stop'); },ms); }); }
+function cap(t,p){ $('#dtx').textContent=t; $('#dpr').style.width=p+'%'; }
+async function tap(i,sel,tk){
+  var col=$('#trio .tcol[data-i="'+i+'"]'), box=$('.pbox',col), el=$(sel,box), f=$('.finger',box); if(!el) return;
+  var b=box.getBoundingClientRect(), r=el.getBoundingClientRect();
+  f.classList.add('on'); f.style.left=(r.left-b.left+r.width/2)+'px'; f.style.top=(r.top-b.top+r.height/2)+'px';
+  await wait(380,tk); f.classList.add('press'); await wait(120,tk); f.classList.remove('press'); el.click(); await wait(160,tk);
+}
+function all(s){ PH.forEach(function(p,i){ if(i!==1){ COL[i].att=false; go(i,s); } }); }
+async function scrollTo2(i,sel,tk){ var box=$('#trio .tcol[data-i="'+i+'"] .pbox'), b=$('.scr-body',box), el=$(sel,box); if(!b||!el) return; var to=Math.max(0,el.offsetTop-150), fr=b.scrollTop, t0=performance.now(); while(true){ var k=Math.min(1,(performance.now()-t0)/600); b.scrollTop=fr+(to-fr)*(1-Math.pow(1-k,3)); if(k>=1) break; await wait(16,tk); } }
+async function startWalk(){
+  stopWalk(); var tk=++walk.tok; walk.on=true; showView('pw'); $('#dcap').classList.add('on'); $('#wt').classList.add('on'); $('#wt').textContent='■ Stop walkthrough';
+  var t0=performance.now();
+  try{
+    setStep('welcome'); $('#trio').scrollIntoView({behavior:'smooth',block:'center'});
+    cap('Three installs: a photo to animate, a dance trend, a video from words.',6); await wait(1500,tk);
+    await tap(1,'[data-act=start]',tk); PH.forEach(function(p,i){ if(i!==1){ COL[i].att=true; go(i,'gender'); } });
+    cap('Your gender screen. The tracking prompt stays first.',14); await wait(1100,tk);
+    await tap(1,'[data-yes]',tk); PH.forEach(function(p,i){ if(i!==1){ COL[i].att=false; drawCol(i); } }); await wait(400,tk);
+    await tap(1,'[data-g=Male]',tk); await wait(250,tk);
+    await tap(1,'[data-act=gnext]',tk); all('create');
+    cap('One new question, in the words of your App Store screenshots.',26); await wait(900,tk);
+    await tap(1,'[data-u=photo]',tk); await wait(300,tk); await tap(1,'[data-u=dance]',tk); await wait(250,tk);
+    await tap(1,'[data-act=cnext]',tk); all('letai');
+    cap('Your “Let AI create for you”, unchanged.',34); await wait(900,tk);
+    await tap(1,'[data-act=lnext]',tk); all('load');
+    cap('Your loader, now reading their answers back.',48); await wait(3200,tk);
+    PH.forEach(function(p,i){ if(COL[i].scr!=='feed') go(i,'feed'); });
+    cap('Their feed before any price, opened on the tool they came for.',62); await wait(1600,tk);
+    await tap(1,'[data-act=fnext]',tk); all('pw');
+    cap('Pro names what they came to make, with your own review beside the plans.',74); await wait(2000,tk);
+    await Promise.all(PH.map(function(p,i){ return scrollTo2(i,'[data-hl=plans]',tk); }));
+    cap('Same plans, same prices. Yearly says what it saves.',84); await wait(400,tk);
+    await tap(1,'[data-p=y]',tk); await wait(600,tk); await tap(1,'[data-p=w]',tk); await wait(700,tk);
+    cap('X goes straight to Home. Notifications are asked there, after the price.',94); await tap(1,'[data-act=x]',tk); PH.forEach(function(p,i){ if(i!==1){ COL[i].notif=true; go(i,'home'); } }); await wait(1500,tk);
+    await tap(1,'[data-n]',tk); PH.forEach(function(p,i){ if(i!==1){ COL[i].notif=false; drawCol(i); } }); await wait(700,tk);
+    cap('That’s the flow. Tap any phone to try it yourself.',100); console.log('walkthrough ms',Math.round(performance.now()-t0));
+    await wait(1000,tk); stopWalk(); setStep('pw');
+  }catch(e){}
+}
+function stopWalk(){ if(!walk.on) return; walk.on=false; walk.tok++; $('#dcap').classList.remove('on'); $('#wt').classList.remove('on'); $('#wt').textContent='▶ 30-second walkthrough'; $$('.finger').forEach(function(f){ f.classList.remove('on'); }); }
+$$('[data-walk]').forEach(function(b){ b.addEventListener('click',function(){ if(walk.on&&b.id==='wt'){ stopWalk(); return; } startWalk(); }); });
+document.addEventListener('pointerdown',function(e){ if(!walk.on||!e.isTrusted) return; if(e.target.closest('#wt')) return; if(e.target.closest('#trio,#steps,#theme,.tabs,.nav')) stopWalk(); },true);
+
+/* hero: your App Store screens drifting by */
+(function(){ var cols=[['as-1','as-3','as-5','as-2'],['as-4','as-6','as-2','as-1'],['as-3','as-5','as-1','as-6']], h='';
+  cols.forEach(function(c){ var imgs=c.concat(c).map(function(n){ return '<img src="img/'+n+'.jpg" alt="">'; }).join(''); h+='<div class="dc">'+imgs+'</div>'; }); $('#drift').innerHTML=h; })();
+
+PH.forEach(function(p,i){ COL[i].scr=G.step; });
+renderTrio(); fit(); paintSteps(); addEventListener('resize',fit); addEventListener('load',fit); addEventListener('pageshow',fit); if(window.ResizeObserver) new ResizeObserver(fit).observe(document.documentElement);
+(function(){ var q=new URLSearchParams(location.search); if(q.get('view')==='proto'||q.get('open')==='proto') showView('pw'); if(q.get('step')) setStep(q.get('step')); })();
+</script>
+<script>
+/* GitHub Pages lets browsers keep this page for 10 minutes; if a newer build is live, reload onto it */
+var BUILD='p1';
+fetch(location.pathname+'?cb='+Date.now(),{cache:'no-store'}).then(function(r){ return r.text(); }).then(function(h){
+  var m=h.match(/var BUILD='([^']+)'/); if(m && m[1]!==BUILD){ var q=new URLSearchParams(location.search); q.set('v',m[1]); location.replace(location.pathname+'?'+q.toString()); }
+}).catch(function(){});
+</script>
+</body>
+</html>

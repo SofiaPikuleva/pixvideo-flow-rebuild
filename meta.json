@@ -1,0 +1,18 @@
+{
+  "flows": [
+    { "channel": "App Store page", "audience": "Bring a photo to life", "headline": "What do you want to create?", "paywall_opens_on": "Bring your photos to life with", "note": "The feed opens on Motion" },
+    { "channel": "App Store page", "audience": "Make a viral dance video", "headline": "What do you want to create?", "paywall_opens_on": "Make viral dance videos with", "note": "The loader picks men’s dance trends" },
+    { "channel": "App Store page", "audience": "Describe a scene, get a video", "headline": "What do you want to create?", "paywall_opens_on": "Turn your words into video with", "note": "The feed opens on Creator’s Mode Video" }
+  ],
+  "prices": { "weekly": "USD 7.99", "weekly_after_first_week": "USD 11.99", "yearly": "USD 59.99", "yearly_per_week": "1,15 US$", "trial": "none", "source": "PixVideo AI iOS paywall as recorded 18 December 2026 (prices in US$); Russian App Store listing: subscriptions do not include a free trial" },
+  "today": { "text": "every install answers one question, gender, then meets the same Create with PRO paywall, and its X opens a second one, 50% Off Your First Week", "source": "audit_frames" },
+  "asks": ["Select your gender"],
+  "rebuild": "one new question on what they came to make; the loader and feed use it, Pro names it, and X closes straight into Home",
+  "ideas": [
+    { "n": 1, "title": "Ask what they came to make, and name it on the paywall", "screen": "Paywall", "outcome": "CR +15–20%" },
+    { "n": 2, "title": "Let the loader and the feed use the answers", "screen": "Loader", "outcome": "CR +10–15%" },
+    { "n": 3, "title": "Ask for notifications after the paywall", "screen": "Home", "outcome": "CR +10–15%" },
+    { "n": 4, "title": "Put your reviews next to the price", "screen": "Paywall", "outcome": "CR +10–15%" },
+    { "n": 5, "title": "Say how much Yearly saves", "screen": "Paywall", "outcome": "CR +5–15% · ARPU +10–15%" }
+  ]
+}
